@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: >-
+  Kalau memakai tool ini, kutip sebagai software memakai metadata di bawah.
+title: >-
+  Google Maps Review Scraper — Large-Scale Review Collection with
+  Privacy-Preserving Dual Output
+abstract: >-
+  Alat baris perintah berbasis Playwright untuk mengumpulkan ulasan Google Maps
+  dari tempat mana pun dalam jumlah besar (2000+) untuk keperluan riset
+  akademik maupun non-akademik. Menghasilkan dua berkas sekaligus: berkas
+  mentah yang berisi nama reviewer (disimpan lokal saja) dan berkas anonim
+  dengan ID deterministik berbasis HMAC-SHA256 + salt (aman untuk repositori
+  publik dan lampiran paper). Dilengkapi checkpoint tahan-putus, deduplikasi
+  berbasis review_id asli Google, dukungan sesi login untuk melewati batas
+  ulasan anonim Google, serta pemisahan antara lapisan browser dan lapisan
+  parsing sehingga logika ekstraksi dapat diuji sepenuhnya offline.
+type: software
+authors:
+  # "Daru Namus" adalah nama pemberian secara utuh, bukan nama depan + nama
+  # keluarga. Kunci `family-names` sengaja dikosongkan: dalam spesifikasi CFF
+  # 1.2.0, seluruh kunci pada objek person bersifat opsional (required: N/A),
+  # dan spesifikasinya sendiri menyebut model empat-kunci ini memang belum
+  # pas untuk budaya yang tidak mengenal nama keluarga. Mengisi `family-names`
+  # dengan "Namus" akan salah secara faktual dan membuat sitasi tercetak
+  # sebagai "Namus, D." — nama yang tidak pernah dipakai siapa pun.
+  - given-names: Daru Namus
+    email: darunamus37@gmail.com
+license: MIT
+repository-code: "https://github.com/DaruNamus/gmaps-review-scraper"
+date-released: "2026-11-29"
+version: "1.0.0"
+keywords:
+  - web scraping
+  - Google Maps reviews
+  - Playwright
+  - research data collection
+  - data anonymization
+  - HMAC-SHA256

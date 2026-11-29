@@ -1,0 +1,99 @@
+# =====================================================================
+# Konfigurasi Google Maps Review Scraper
+# ---------------------------------------------------------------------
+# Salin file ini menjadi `config.yaml` lalu ubah sesuai kebutuhan.
+#   Windows : copy config.example.yaml config.yaml
+#   Linux/Mac: cp config.example.yaml config.yaml
+#
+# Semua nilai di sini bisa ditimpa lewat argumen CLI.
+# Prioritas: argumen CLI > config.yaml > default bawaan.
+# =====================================================================
+
+target:
+  # URL Google Maps tempat yang ingin diambil ulasannya. Buka tempatnya di
+  # Google Maps, klik tab "Ulasan" sampai daftar ulasan terbuka, lalu salin
+  # URL dari address bar — biasanya akan mengandung segmen `!9m1!1b1`, tanda
+  # bahwa tab ulasan sudah aktif. Contoh di bawah hanya ilustrasi, GANTI
+  # dengan tempat targetmu sendiri.
+  url: "https://www.google.com/maps/place/Monumen+Nasional/@-6.1753924,106.8249641,17z/data=!4m8!3m7!1s0x2e69f42040a4df8d:0x7a67ca109ca7b396!8m2!3d-6.1753924!4d106.8249641!9m1!1b1!16s%2Fm%2F01cd91"
+
+  # Nama tempat — dipakai untuk penamaan file output & kolom place_name.
+  place_name: "Monumen Nasional"
+
+  # Slug untuk nama file (huruf kecil, tanpa spasi).
+  slug: "monumen_nasional"
+
+scrape:
+  # Jumlah ulasan yang ingin diambil. Gunakan 0 untuk "ambil semua".
+  target_reviews: 2000
+
+  # Urutan ulasan: newest | relevant | highest | lowest
+  # CATATAN PENTING: untuk dataset besar gunakan "newest". Mode "relevant"
+  # sering berhenti memuat setelah beberapa ratus ulasan.
+  sort: "newest"
+
+  # Bahasa antarmuka Maps. "id" = Indonesia, "en" = English.
+  # Pengaruh besar ke teks tanggal relatif ("2 bulan lalu" vs "2 months ago").
+  # Parser mendukung keduanya.
+  language: "id"
+
+  # Jalankan tanpa jendela browser. Set false kalau ingin melihat prosesnya
+  # atau saat perlu menyelesaikan CAPTCHA secara manual.
+  headless: false
+
+  # Klik tombol "Lainnya"/"See more" untuk membuka teks ulasan yang terpotong.
+  # Sedikit memperlambat, tapi wajib kalau teks ulasan dipakai untuk analisis.
+  expand_text: true
+
+  # Ambil balasan pihak pemilik tempat, kalau ada.
+  include_owner_reply: true
+
+  # Path ke sesi login (storage_state.json) hasil `python login_session.py`.
+  # Google membatasi ulasan yang terlihat oleh pengguna ANONIM di sebuah
+  # tempat menjadi sekitar 10 saja, berapa pun target_reviews di atas.
+  # Login sekali lewat login_session.py supaya scraper bisa mengambil lebih
+  # banyak. Kosongkan ("") untuk tetap jalan tanpa login (hasil terbatas).
+  storage_state_path: ""
+
+timing:
+  # Jeda (detik) antar langkah scroll. Nilai acak antara min dan max
+  # supaya pola akses tidak terlihat seperti bot.
+  scroll_delay_min: 0.6
+  scroll_delay_max: 1.4
+
+  # Jeda tambahan setiap N kali scroll, untuk mengurangi beban server.
+  long_pause_every: 25
+  long_pause_seconds: 4.0
+
+  # Timeout (detik) menunggu elemen awal muncul.
+  page_timeout: 60
+
+  # Berhenti kalau setelah sekian kali scroll berturut-turut tidak ada
+  # ulasan baru yang muncul (artinya sudah mentok di dasar daftar).
+  max_stale_scrolls: 12
+
+output:
+  # Folder output.
+  raw_dir: "data/raw"              # berisi nama reviewer — masuk .gitignore
+  processed_dir: "data/processed"  # versi anonim — aman untuk GitHub
+  checkpoint_dir: "data/checkpoints"
+
+  # Format tambahan selain CSV. Pilihan: [] atau ["xlsx"] atau ["jsonl"]
+  extra_formats: ["xlsx"]
+
+privacy:
+  # Ganti nama reviewer dengan hash stabil di file anonim.
+  anonymize: true
+
+  # Panjang potongan hash yang dipakai sebagai ID, mis. R_3f9a1c2b
+  hash_length: 8
+
+  # Salt untuk hashing. GANTI dengan string rahasiamu sendiri, dan
+  # JANGAN commit config.yaml ke GitHub (sudah masuk .gitignore).
+  # Salt yang sama = hash yang sama antar run, jadi reviewer bisa
+  # dilacak konsisten lintas dataset tanpa membuka namanya.
+  hash_salt: "ganti-dengan-salt-rahasiamu"
+
+  # Buang nama orang yang tertulis di dalam badan ulasan? Tidak diaktifkan
+  # secara default karena rawan false positive (mis. nama dokter yang dipuji).
+  scrub_names_in_text: false

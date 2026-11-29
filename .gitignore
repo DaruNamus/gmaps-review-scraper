@@ -1,0 +1,85 @@
+# ---------------------------------------------------------------
+# DATA MENTAH — JANGAN PERNAH DI-COMMIT
+# Berisi nama reviewer asli (data pribadi). Hanya versi anonim
+# (data/processed/*_anon.csv) yang boleh masuk repo.
+# ---------------------------------------------------------------
+# Catatan: pakai pola "folder/*" (bukan "folder/") supaya .gitkeep di bawahnya
+# masih bisa di-whitelist. Git tidak pernah masuk ke folder yang di-ignore
+# secara utuh, jadi "data/raw/" akan membuat "!data/raw/.gitkeep" tidak berguna.
+data/raw/*
+data/checkpoints/*
+!data/raw/.gitkeep
+!data/checkpoints/.gitkeep
+
+*_raw.csv
+*_raw.xlsx
+*_raw.jsonl
+
+# Log
+logs/
+*.log
+
+# Konfigurasi lokal (bisa berisi path/preferensi pribadi)
+config.yaml
+
+# Sesi login (cookie akun Google asli) dari login_session.py / import_cookies.py
+auth/
+cookies_google.json
+cookies*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+.installed.ok
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+browser_profile/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Notebook
+.ipynb_checkpoints/
