@@ -362,6 +362,16 @@ class GoogleMapsReviewScraper:
             context.add_init_script(
                 "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
             )
+            # Kita cuma butuh teks di DOM, bukan tampilan visualnya — blokir
+            # gambar (termasuk tile peta & avatar reviewer), font, dan media
+            # supaya pemakaian memori & bandwidth jauh lebih kecil. Penting
+            # untuk run panjang (ribuan ulasan) di mesin dengan RAM terbatas.
+            context.route(
+                "**/*",
+                lambda route: route.abort()
+                if route.request.resource_type in ("image", "media", "font")
+                else route.continue_(),
+            )
             page = context.new_page()
             page.set_default_timeout(timeout_ms)
 

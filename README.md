@@ -325,6 +325,11 @@ scraper mengosongkan isinya dari DOM (sambil mempertahankan tingginya lewat
 inline style supaya posisi scroll tetap valid), jadi memori tetap terkendali
 sekalipun targetnya "ambil semua" di tempat dengan 5000+ ulasan.
 
+Scraper juga memblokir permintaan gambar, font, dan media di level browser
+(`context.route`) — kita cuma butuh teks di DOM, bukan tile peta, foto
+tempat, atau avatar reviewer. Ini memangkas pemakaian memori & bandwidth
+signifikan, dan sangat membantu kalau mesinmu pas-pasan RAM-nya.
+
 ### Ketahanan terhadap perubahan HTML Google
 
 Google rutin mengganti nama class CSS-nya (`.jftiEf`, `.wiI7pd`, dan seterusnya
